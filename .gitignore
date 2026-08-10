@@ -1,0 +1,11 @@
+build/
+.vscode/
+.idea/
+*.o
+*.so
+*.a
+*.out
+*.ncu-rep
+results/*.txt
+results/profiles/
+.DS_Store

@@ -1,0 +1,5 @@
+kernel,median_gflops,median_tflops
+M21 pair2,15508.87,15.50887
+M22 grid64,15778.09,15.77809
+M22 quad4 (FINAL),19750.95,19.75095
+cuBLAS Tensor Core,30676.16,30.67616
