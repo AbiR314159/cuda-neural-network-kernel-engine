@@ -61,11 +61,12 @@ Core GEMM using alternating execution order.
 
 ## Project progression
 
-The repository intentionally preserves earlier kernels and benchmark harnesses.
-Major stages include naïve CUDA, shared-memory tiling, register tiling,
-coalescing, bank-conflict work, occupancy/grid tuning, exact-size FP32
-specialization, first WMMA, shared-memory WMMA, profiler-guided fragment reuse,
-and the final quad4 Tensor Core kernel.
+The repository deliberately keeps earlier kernels and benchmark harnesses 
+in order to keep a track of evolution through major stages such as the
+naïve CUDA, shared-memory tilting, register tilting, coalescing,
+bank-conflicting work, optimization of occupancy/grid tuning,
+FP32 specialization, first WMMA, shared-memory WMMA, profiler-guided 
+fragment reuse, and the final quad4 Tensor Core kernel.
 
 ---
 
