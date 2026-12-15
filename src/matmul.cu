@@ -1,3 +1,4 @@
+#include "benchmark_validation.hpp"
 #include "matmul.hpp"
 #include "cuda_check.hpp"
 
@@ -4016,7 +4017,7 @@ bool allclose(
         const float allowed =
             atol + rtol * std::abs(expected[i]);
 
-        if (std::abs(expected[i] - actual[i]) > allowed) {
+        if (!benchmark_error_within_tolerance(std::abs(expected[i] - actual[i]), allowed)) {
             if (first_bad_index != nullptr) {
                 *first_bad_index = i;
             }

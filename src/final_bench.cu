@@ -1,3 +1,4 @@
+#include "benchmark_validation.hpp"
 #include "cublas_tensor.hpp"
 #include "cuda_check.hpp"
 #include "matmul.hpp"
@@ -76,7 +77,7 @@ bool check_result(
         const float limit =
             atol + rtol * std::abs(reference[i]);
 
-        if (diff > limit) return false;
+        if (!benchmark_error_within_tolerance(diff, limit)) return false;
     }
 
     return true;
