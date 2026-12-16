@@ -1,3 +1,4 @@
+#include "benchmark_validation.hpp"
 #include "cuda_check.hpp"
 #include "matmul.hpp"
 #include "wmma_matmul.hpp"
@@ -104,7 +105,7 @@ bool check_result(
         const float diff = std::abs(reference[i] - actual[i]);
         max_abs = std::max(max_abs, diff);
         const float limit = atol + rtol * std::abs(reference[i]);
-        if (diff > limit && first_bad == reference.size()) {
+        if (!benchmark_error_within_tolerance(diff, limit) && first_bad == reference.size()) {
             first_bad = i;
         }
     }

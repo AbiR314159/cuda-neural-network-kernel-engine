@@ -1,3 +1,4 @@
+#include "benchmark_validation.hpp"
 #include "cublas_tensor.hpp"
 #include "cuda_check.hpp"
 #include "matmul.hpp"
@@ -176,7 +177,7 @@ bool check_result(
             rtol *
             std::abs(reference[i]);
 
-        if (diff > limit &&
+        if (!benchmark_error_within_tolerance(diff, limit) &&
             first_bad ==
                 reference.size()) {
 

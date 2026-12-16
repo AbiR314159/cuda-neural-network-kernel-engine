@@ -1,3 +1,4 @@
+#include "benchmark_validation.hpp"
 #include "cublas_tensor.hpp"
 #include "cuda_check.hpp"
 #include "matmul.hpp"
@@ -99,7 +100,7 @@ bool check_result(
         const float diff = std::abs(reference[i] - actual[i]);
         max_abs = std::max(max_abs, diff);
         const float limit = atol + rtol * std::abs(reference[i]);
-        if (diff > limit && first_bad == reference.size()) first_bad = i;
+        if (!benchmark_error_within_tolerance(diff, limit) && first_bad == reference.size()) first_bad = i;
     }
     const bool ok = first_bad == reference.size();
     std::cout << "Correctness " << name << ": " << (ok ? "PASS" : "FAIL")
